@@ -1,0 +1,43 @@
+# Credentials, environment & secret files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credentials*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local SQLite history database (auto-generated on startup)
+*.db
+*.sqlite
+*.sqlite3
+backend/smart_waste.db
+
+# Large training dataset (downloadable via prepare_dataset.py)
+dataset/
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+.vite/
+
+# Unrelated directories in workspace root
+portfolio/
+TRANSITIQ/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

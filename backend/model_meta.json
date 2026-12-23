@@ -1,0 +1,149 @@
+{
+  "model_name": "MobileNetV2 Transfer Learning",
+  "backbone": "MobileNetV2 (ImageNet Pretrained)",
+  "image_size": [
+    224,
+    224,
+    3
+  ],
+  "classes": [
+    "Glass",
+    "Metal",
+    "Organic",
+    "Paper",
+    "Plastic"
+  ],
+  "dataset": {
+    "total_samples": 2687,
+    "class_distribution": {
+      "Glass": 501,
+      "Metal": 410,
+      "Organic": 658,
+      "Paper": 600,
+      "Plastic": 518
+    },
+    "split": {
+      "train": 1880,
+      "val": 403,
+      "test": 404
+    }
+  },
+  "training": {
+    "epochs_completed": 6,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "duration_seconds": 243.05,
+    "timestamp": "2026-11-24 13:34:38",
+    "history": {
+      "loss": [
+        0.5609938502311707,
+        0.28551241755485535,
+        0.21489086747169495,
+        0.18433400988578796,
+        0.20507413148880005,
+        0.1257230043411255
+      ],
+      "accuracy": [
+        0.7797872424125671,
+        0.8872340321540833,
+        0.9244681000709534,
+        0.931382954120636,
+        0.9202127456665039,
+        0.9537234306335449
+      ],
+      "val_loss": [
+        0.32556402683258057,
+        0.3023625910282135,
+        0.2687568664550781,
+        0.31700047850608826,
+        0.3301278054714203,
+        0.2690891921520233
+      ],
+      "val_accuracy": [
+        0.8709677457809448,
+        0.8833746910095215,
+        0.8908188343048096,
+        0.8982630372047424,
+        0.8784118890762329,
+        0.9032257795333862
+      ]
+    }
+  },
+  "evaluation": {
+    "test_accuracy": 91.58,
+    "weighted_precision": 91.89,
+    "weighted_recall": 91.58,
+    "weighted_f1_score": 91.62,
+    "confusion_matrix": [
+      [
+        67,
+        4,
+        0,
+        0,
+        4
+      ],
+      [
+        4,
+        56,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        99,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        85,
+        1
+      ],
+      [
+        10,
+        4,
+        0,
+        1,
+        63
+      ]
+    ],
+    "class_metrics": {
+      "Glass": {
+        "precision": 81.71,
+        "recall": 89.33,
+        "f1_score": 85.35,
+        "support": 75
+      },
+      "Metal": {
+        "precision": 83.58,
+        "recall": 90.32,
+        "f1_score": 86.82,
+        "support": 62
+      },
+      "Organic": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1_score": 100.0,
+        "support": 99
+      },
+      "Paper": {
+        "precision": 97.7,
+        "recall": 94.44,
+        "f1_score": 96.05,
+        "support": 90
+      },
+      "Plastic": {
+        "precision": 91.3,
+        "recall": 80.77,
+        "f1_score": 85.71,
+        "support": 78
+      }
+    }
+  },
+  "status": "Trained and Evaluated"
+}
