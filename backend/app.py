@@ -37,6 +37,16 @@ training_state = {
     'error': None
 }
 
+@app.route('/', methods=['GET'])
+def root():
+    return jsonify({
+        'service': 'Smart Waste Segregation API',
+        'status': 'running',
+        'model_loaded': classifier.model is not None,
+        'model_trained': classifier.is_trained,
+        'endpoints': ['/api/health', '/api/predict', '/api/history', '/api/stats', '/api/model-info', '/api/dataset-info', '/api/samples']
+    })
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     return jsonify({
@@ -159,7 +169,8 @@ def dataset_info():
     dataset_dir = os.path.join(PARENT_DIR, 'dataset')
     counts = {}
     total = 0
-    
+    source = 'live_directory'
+
     for c in CLASSES:
         folder = os.path.join(dataset_dir, c)
         if os.path.exists(folder):
@@ -169,11 +180,25 @@ def dataset_info():
         else:
             counts[c] = 0
 
+    if total == 0 and os.path.exists(MODEL_META_PATH):
+        try:
+            with open(MODEL_META_PATH, 'r') as f:
+                meta = json.load(f)
+            ds_meta = meta.get('dataset', {})
+            dist = ds_meta.get('class_distribution', {})
+            if dist:
+                counts = {c: int(dist.get(c, 0)) for c in CLASSES}
+                total = int(ds_meta.get('total_samples', sum(counts.values())))
+                source = 'trained_metadata'
+        except Exception:
+            pass
+
     return jsonify({
         'classes': CLASSES,
         'class_counts': counts,
         'total_images': total,
         'dataset_ready': total > 0,
+        'source': source,
         'dataset_path': dataset_dir
     })
 
@@ -227,5 +252,6 @@ def trigger_training():
     })
 
 if __name__ == '__main__':
-    print("Starting Smart Waste Segregation API server on http://localhost:5000 ...")
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    port = int(os.environ.get('PORT', 5000))
+    print(f"Starting Smart Waste Segregation API server on http://localhost:{port} ...")
+    app.run(host='0.0.0.0', port=port, debug=False)

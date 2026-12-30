@@ -7,7 +7,10 @@ import {
   WasteCategory
 } from '../types';
 
-const API_BASE = 'http://localhost:5000/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = rawApiUrl
+  ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`)
+  : 'http://localhost:5000/api';
 
 export async function checkHealth(): Promise<{ status: string; model_loaded: boolean; model_trained: boolean }> {
   try {

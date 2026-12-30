@@ -1,6 +1,7 @@
 # Credentials, environment & secret files
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.p12

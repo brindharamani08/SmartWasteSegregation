@@ -124,7 +124,7 @@ class WasteClassifier:
         if os.path.exists(MODEL_PATH_KERAS):
             try:
                 print(f"Loading trained model from {MODEL_PATH_KERAS}...")
-                self.model = tf.keras.models.load_model(MODEL_PATH_KERAS)
+                self.model = tf.keras.models.load_model(MODEL_PATH_KERAS, compile=False)
                 self.is_trained = True
                 print("Trained model loaded successfully.")
             except Exception as e:
